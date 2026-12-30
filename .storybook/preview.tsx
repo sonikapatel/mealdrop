@@ -19,6 +19,7 @@ import { GlobalStyle } from '../src/styles/GlobalStyle'
 import { sb } from 'storybook/test'
 
 sb.mock('../src/helpers/getCurrency.ts', { spy: true })
+sb.mock('../src/api/orders.ts', { spy: true })
 
 const mswPreviewLoader = mswLoader(async () => {
   const worker = setupWorker()

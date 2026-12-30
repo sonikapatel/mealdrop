@@ -1,6 +1,6 @@
 import { useState, ChangeEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Button, Input } from '@droppy-ui/design-system'
+import { Body, Button, Input } from '@droppy-ui/design-system'
 
 import { placeOrder } from '../../../../api/orders'
 import { saveOrderAction } from '../../../../app-state/order'
@@ -49,6 +49,7 @@ export const DeliveryDetails = ({ formData, setFormData, onPrevious }: DeliveryD
   const [form, setForm] = useState<DeliveryDetailsFormData>(formData)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isPlacingOrder, setIsPlacingOrder] = useState(false)
+  const [orderFailed, setOrderFailed] = useState(false)
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target
@@ -65,6 +66,7 @@ export const DeliveryDetails = ({ formData, setFormData, onPrevious }: DeliveryD
 
   const handleComplete = async () => {
     setIsSubmitted(true)
+    setOrderFailed(false)
 
     // Validate only delivery fields
     const newErrors: FormErrors = {}
@@ -83,7 +85,13 @@ export const DeliveryDetails = ({ formData, setFormData, onPrevious }: DeliveryD
     if (!hasErrors) {
       setFormData(form)
       setIsPlacingOrder(true)
-      await placeOrder()
+      try {
+        await placeOrder()
+      } catch {
+        setOrderFailed(true)
+        setIsPlacingOrder(false)
+        return
+      }
       dispatch(saveOrderAction(cartItems))
       dispatch(clearCartAction())
       navigate('/success')
@@ -99,6 +107,7 @@ export const DeliveryDetails = ({ formData, setFormData, onPrevious }: DeliveryD
         value={form.address}
         onChange={handleChange}
         error={isSubmitted ? errors.address : undefined}
+        aria-invalid={isSubmitted && Boolean(errors.address)}
       />
       <Input
         label="Postcode"
@@ -107,6 +116,7 @@ export const DeliveryDetails = ({ formData, setFormData, onPrevious }: DeliveryD
         value={form.postcode}
         onChange={handleChange}
         error={isSubmitted ? errors.postcode : undefined}
+        aria-invalid={isSubmitted && Boolean(errors.postcode)}
       />
       <Input
         label="City"
@@ -115,7 +125,13 @@ export const DeliveryDetails = ({ formData, setFormData, onPrevious }: DeliveryD
         value={form.city}
         onChange={handleChange}
         error={isSubmitted ? errors.city : undefined}
+        aria-invalid={isSubmitted && Boolean(errors.city)}
       />
+      {orderFailed && (
+        <Body role="alert" color="var(--ds-color-text-error)">
+          We could not place your order. Nothing was charged, so please try again.
+        </Body>
+      )}
       <div
         style={{
           display: 'flex',
