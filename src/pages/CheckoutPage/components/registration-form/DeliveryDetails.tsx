@@ -2,6 +2,7 @@ import { useState, ChangeEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button, Input } from '@droppy-ui/design-system'
 
+import { placeOrder } from '../../../../api/orders'
 import { saveOrderAction } from '../../../../app-state/order'
 import { useAppDispatch, useAppSelector } from '../../../../app-state'
 import { clearCartAction, selectCartItems } from '../../../../app-state/cart'
@@ -47,6 +48,7 @@ export const DeliveryDetails = ({ formData, setFormData, onPrevious }: DeliveryD
   const [errors, setErrors] = useState<FormErrors>({})
   const [form, setForm] = useState<DeliveryDetailsFormData>(formData)
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [isPlacingOrder, setIsPlacingOrder] = useState(false)
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target
@@ -61,7 +63,7 @@ export const DeliveryDetails = ({ formData, setFormData, onPrevious }: DeliveryD
     }
   }
 
-  const handleComplete = () => {
+  const handleComplete = async () => {
     setIsSubmitted(true)
 
     // Validate only delivery fields
@@ -80,6 +82,8 @@ export const DeliveryDetails = ({ formData, setFormData, onPrevious }: DeliveryD
 
     if (!hasErrors) {
       setFormData(form)
+      setIsPlacingOrder(true)
+      await placeOrder()
       dispatch(saveOrderAction(cartItems))
       dispatch(clearCartAction())
       navigate('/success')
@@ -118,10 +122,12 @@ export const DeliveryDetails = ({ formData, setFormData, onPrevious }: DeliveryD
           justifyContent: 'space-between',
         }}
       >
-        <Button clear onClick={onPrevious}>
+        <Button clear onClick={onPrevious} disabled={isPlacingOrder}>
           Previous
         </Button>
-        <Button onClick={handleComplete}>Complete order</Button>
+        <Button onClick={handleComplete} loading={isPlacingOrder}>
+          Complete order
+        </Button>
       </div>
     </div>
   )

@@ -25,8 +25,8 @@ const Quantity = styled(Body)`
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--ds-color-chip-contrast-bg);
-  color: var(--ds-color-chip-contrast-text);
+  background: var(--ds-color-action-primary);
+  color: var(--ds-color-action-on-primary);
   position: absolute;
   top: 0;
   right: 0;

@@ -3,6 +3,13 @@
     "storybook-mcp": {
       "type": "http",
       "url": "http://localhost:6006/mcp"
+    },
+    "Droppy DS Storybook": {
+      "url": "https://claude-droppy-stories--6b357c64e77488ee6e822a4b.chromatic.com/mcp",
+      "type": "http",
+      "oauth": {
+        "clientId": "cdf3737dff9d485485968e50b63fd8b4"
+      }
     }
   }
 }

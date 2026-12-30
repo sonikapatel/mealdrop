@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "Droppy DS Storybook": {
+      "type": "remote",
+      "url": "https://claude-droppy-stories--6b357c64e77488ee6e822a4b.chromatic.com/mcp",
+      "enabled": true,
+      "oauth": {
+        "clientId": "cdf3737dff9d485485968e50b63fd8b4"
+      }
+    }
+  }
+}
