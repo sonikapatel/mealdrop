@@ -425,7 +425,7 @@ __metadata:
 
 "@droppy-ui/design-system@file:./droppy-local.tgz::locator=course-app%40workspace%3A.":
   version: 0.3.1
-  resolution: "@droppy-ui/design-system@file:./droppy-local.tgz#./droppy-local.tgz::hash=e39bf5&locator=course-app%40workspace%3A."
+  resolution: "@droppy-ui/design-system@file:./droppy-local.tgz#./droppy-local.tgz::hash=e8902a&locator=course-app%40workspace%3A."
   dependencies:
     embla-carousel-react: "npm:^8.6.0"
     embla-carousel-wheel-gestures: "npm:^8.1.0"
@@ -433,7 +433,7 @@ __metadata:
   peerDependencies:
     react: ^18.0.0 || ^19.0.0
     react-dom: ^18.0.0 || ^19.0.0
-  checksum: 10c0/9d6c855115d53a19241d3c2f529f71631f65c7a2eebb20828a40f92e8caf14906072e164ab268bb942f4e356840dad0bfbf67bd96f8dacda2ec1b46c1f92ae14
+  checksum: 10c0/d94414e8c242e423803c68c033405029fcea18d2df6ee4fdbb83ede177894bb636e5b36a52a7f35eb45cf801b358646905f79aa0aaa0c2abe25503b6e5db2a55
   languageName: node
   linkType: hard
 
