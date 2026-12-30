@@ -83,14 +83,13 @@ export const OptionsContainer = styled.div`
 `
 
 // The label sits inside the primary cart Button, so its color must pair
-// with the button surface, not the page; the opacity mutes it below the
-// amount while keeping the on-primary contrast pair.
+// with the button surface, not the page. Do not mute it with opacity: that
+// drops it below the 4.5:1 contrast that text needs.
 export const CartText = styled(Body)`
   display: none;
   @media ${breakpoints.M} {
     display: inline-block;
     color: var(--ds-color-action-on-primary);
-    opacity: 0.8;
     margin-right: 0.25rem;
   }
 `

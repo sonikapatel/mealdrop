@@ -11,7 +11,7 @@ const DemoSlide = styled.div`
   align-items: center;
   justify-content: center;
   font-size: 1.5rem;
-  color: white;
+  color: var(--ds-color-action-on-primary);
   background-color: var(--ds-color-action-primary);
 `
 
